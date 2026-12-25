@@ -1192,12 +1192,15 @@ html,body{margin:0;padding:0;background:#000000;color:#F4F7FF;min-height:100vh;f
     var headNodes=Array.prototype.slice.call(parsed.head.childNodes);
     var extScripts=[];
     var inlineScripts=[];
+    function collectScriptNode(scNode){
+      if(scNode.src){extScripts.push(scNode.src);}
+      else if(scNode.textContent){inlineScripts.push(scNode.textContent);}
+    }
     function cloneHeadNode(node){
       if(node.nodeType!==1)return;
       var tag=node.tagName.toUpperCase();
       if(tag==='SCRIPT'){
-        if(node.src){extScripts.push(node.src);}
-        else if(node.textContent){inlineScripts.push(node.textContent);}
+        collectScriptNode(node);
         return;
       }
       var el=document.createElement(node.tagName.toLowerCase());
@@ -1209,29 +1212,52 @@ html,body{margin:0;padding:0;background:#000000;color:#F4F7FF;min-height:100vh;f
       document.head.appendChild(el);
     }
     for(var h=0;h<headNodes.length;h++)cloneHeadNode(headNodes[h]);
+    if(parsed.body){
+      var bAttrs=parsed.body.attributes;
+      for(var ba=0;ba<bAttrs.length;ba++){
+        document.body.setAttribute(bAttrs[ba].name,bAttrs[ba].value);
+      }
+    }
     document.body.innerHTML='';
     var bodyNodes=Array.prototype.slice.call(parsed.body.childNodes);
     for(var b=0;b<bodyNodes.length;b++){
       var bn=bodyNodes[b];
       if(bn.nodeType===1&&bn.tagName.toUpperCase()==='SCRIPT'){
-        if(bn.src){extScripts.push(bn.src);}
-        else if(bn.textContent){inlineScripts.push(bn.textContent);}
+        collectScriptNode(bn);
       }else{
-        document.body.appendChild(document.importNode(bn,true));
+        var imported=document.importNode(bn,true);
+        if(imported.nodeType===1&&imported.querySelectorAll){
+          var nestedScripts=Array.prototype.slice.call(imported.querySelectorAll('script'));
+          for(var ns=0;ns<nestedScripts.length;ns++){
+            collectScriptNode(nestedScripts[ns]);
+            if(nestedScripts[ns].parentNode)nestedScripts[ns].parentNode.removeChild(nestedScripts[ns]);
+          }
+          var nestedStyles=Array.prototype.slice.call(imported.querySelectorAll('style'));
+          for(var st=0;st<nestedStyles.length;st++){
+            nestedStyles[st].setAttribute('nonce',NONCE);
+          }
+        }
+        document.body.appendChild(imported);
       }
     }
+    var inlineRan=false;
     function runInline(){
+      if(inlineRan)return;
+      inlineRan=true;
       for(var s=0;s<inlineScripts.length;s++){
-        var sc=document.createElement('script');
-        sc.setAttribute('nonce',NONCE);
-        sc.textContent='(function(){'+inlineScripts[s]+'\n})();';
-        document.body.appendChild(sc);
+        try{
+          var sc=document.createElement('script');
+          sc.setAttribute('nonce',NONCE);
+          sc.textContent='(function(){'+inlineScripts[s]+'\\n})();';
+          document.body.appendChild(sc);
+        }catch(_){}
       }
     }
     if(extScripts.length===0){
       runInline();
     }else{
       var loaded=0;
+      var timer=setTimeout(runInline,4000);
       for(var e=0;e<extScripts.length;e++){
         var es=document.createElement('script');
         es.src=extScripts[e];
@@ -1239,13 +1265,24 @@ html,body{margin:0;padding:0;background:#000000;color:#F4F7FF;min-height:100vh;f
         es.setAttribute('nonce',NONCE);
         es.onload=es.onerror=function(){
           loaded++;
-          if(loaded>=extScripts.length)runInline();
+          if(loaded>=extScripts.length){
+            clearTimeout(timer);
+            runInline();
+          }
         };
         document.head.appendChild(es);
       }
     }
   }
-  try{hydrateDocument();}catch(_){}
+  try{
+    hydrateDocument();
+  }catch(_){
+    if(document.body){
+      document.body.innerHTML='<div class="aurvi-boot-msg" style="flex-direction:column;gap:14px;padding:24px;text-align:center;"><div>No se pudo cargar la vista en este momento. Recarga la página para intentarlo de nuevo.</div><button id="aurvi-boot-retry" type="button" style="background:#1A2233;color:#F4F7FF;border:1px solid #2D3B59;border-radius:10px;padding:10px 18px;font-size:13px;cursor:pointer;">Recargar</button></div>';
+      var btn=document.getElementById('aurvi-boot-retry');
+      if(btn)btn.addEventListener('click',function(){window.location.reload();});
+    }
+  }
 })();
 </script>
 </body>
