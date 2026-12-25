@@ -1,0 +1,27 @@
+{
+  "name": "aurvi-backend-render",
+  "version": "1.0.0",
+  "description": "Backend oficial de AURVI (NEXAVYR S.A.C.) para pasarela Mercado Pago, Firebase Admin SDK (raíz descentralizada), licencias en tiempo real y geolocalización en Render",
+  "main": "server.js",
+  "scripts": {
+    "build": "node --check server.js && echo 'Build OK'",
+    "check": "node --check server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "firebase-admin": "^12.1.0",
+    "mercadopago": "^2.0.8"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.7",
+    "typescript": "^5.4.5"
+  }
+}
