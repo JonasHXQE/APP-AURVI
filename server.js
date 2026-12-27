@@ -860,6 +860,183 @@ const AURVI_THEME_CSS = `
     --topbar-bg: rgba(28, 18, 24, 0.92);
     --glow: rgba(251, 146, 60, 0.12);
     --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --radius-card: 24px;
+    --radius-inner: 18px;
+    --radius-control: 24px;
+  }
+  [data-theme="material3"] {
+    --bg: #141218;
+    --card: #1D1B20;
+    --inner: #2B2930;
+    --pill: #2B2930;
+    --border: #49454F;
+    --border-alt: #625B71;
+    --lime: #D0BCFF;
+    --accent: #D0BCFF;
+    --accent-2: #CCC2DC;
+    --on-accent: #381E72;
+    --accent-soft: rgba(208, 188, 255, 0.16);
+    --accent-border: rgba(208, 188, 255, 0.44);
+    --bar1: #D0BCFF;
+    --bar2: #CCC2DC;
+    --bar3: #EFB8C8;
+    --violet: #D0BCFF;
+    --positive: #6DD58C;
+    --coral: #F2B8B5;
+    --amber: #F8D070;
+    --text: #E6E0E9;
+    --muted: #CAC4D0;
+    --topbar-bg: rgba(20, 18, 24, 0.92);
+    --glow: rgba(208, 188, 255, 0.14);
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.36);
+    --radius-card: 28px;
+    --radius-inner: 16px;
+    --radius-control: 9999px;
+  }
+  [data-theme="liquid_glass"] {
+    --bg: #060A14;
+    --card: rgba(28, 28, 30, 0.72);
+    --inner: rgba(44, 44, 46, 0.80);
+    --pill: rgba(44, 44, 46, 0.76);
+    --border: rgba(255, 255, 255, 0.32);
+    --border-alt: rgba(255, 255, 255, 0.18);
+    --lime: #0A84FF;
+    --accent: #0A84FF;
+    --accent-2: #64D2FF;
+    --on-accent: #FFFFFF;
+    --accent-soft: rgba(10, 132, 255, 0.22);
+    --accent-border: rgba(100, 210, 255, 0.48);
+    --bar1: #64D2FF;
+    --bar2: #0A84FF;
+    --bar3: #5E5CE6;
+    --violet: #5E5CE6;
+    --positive: #30D158;
+    --coral: #FF453A;
+    --amber: #FFD60A;
+    --text: #FFFFFF;
+    --muted: #ADADB8;
+    --topbar-bg: rgba(6, 10, 20, 0.74);
+    --glow: rgba(10, 132, 255, 0.20);
+    --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.22);
+    --radius-card: 28px;
+    --radius-inner: 20px;
+    --radius-control: 9999px;
+  }
+  [data-theme="minecraft"] {
+    --bg: #161310;
+    --card: #221D18;
+    --inner: #2E2822;
+    --pill: #2E2822;
+    --border: #494037;
+    --border-alt: #6B5D4F;
+    --lime: #17DD62;
+    --accent: #17DD62;
+    --accent-2: #4AEDD9;
+    --on-accent: #0B2412;
+    --accent-soft: rgba(23, 221, 98, 0.16);
+    --accent-border: rgba(23, 221, 98, 0.55);
+    --bar1: #4AEDD9;
+    --bar2: #17DD62;
+    --bar3: #52A535;
+    --violet: #4AEDD9;
+    --positive: #52A535;
+    --coral: #FF5252;
+    --amber: #FCEE4B;
+    --text: #F6F2E9;
+    --muted: #B3A99B;
+    --topbar-bg: rgba(22, 19, 16, 0.96);
+    --glow: rgba(23, 221, 98, 0.16);
+    --shadow-card: 0 6px 0 rgba(0, 0, 0, 0.48);
+    --radius-card: 0px;
+    --radius-inner: 0px;
+    --radius-control: 0px;
+  }
+  [data-theme="christmas_amoled"] {
+    --bg: #000000;
+    --card: #0B110D;
+    --inner: #131F17;
+    --pill: #131F17;
+    --border: #233B2C;
+    --border-alt: #4A252A;
+    --lime: #FF4D5A;
+    --accent: #FF4D5A;
+    --accent-2: #22C55E;
+    --on-accent: #FFFFFF;
+    --accent-soft: rgba(255, 77, 90, 0.18);
+    --accent-border: rgba(255, 77, 90, 0.44);
+    --bar1: #FBBF24;
+    --bar2: #EF4444;
+    --bar3: #22C55E;
+    --violet: #22C55E;
+    --positive: #22C55E;
+    --coral: #FF5A5F;
+    --amber: #FBBF24;
+    --text: #FFF8F2;
+    --muted: #A7B7AB;
+    --topbar-bg: rgba(0, 0, 0, 0.94);
+    --glow: rgba(239, 68, 68, 0.18);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.65);
+    --radius-card: 24px;
+    --radius-inner: 16px;
+    --radius-control: 24px;
+  }
+  [data-theme="christmas_dark"] {
+    --bg: #0C1A14;
+    --card: #13261E;
+    --inner: #1C352A;
+    --pill: #1C352A;
+    --border: #2B4F3E;
+    --border-alt: #4A6B58;
+    --lime: #F5C451;
+    --accent: #F5C451;
+    --accent-2: #EF4444;
+    --on-accent: #1E1403;
+    --accent-soft: rgba(245, 196, 81, 0.16);
+    --accent-border: rgba(245, 196, 81, 0.44);
+    --bar1: #FDE68A;
+    --bar2: #EF4444;
+    --bar3: #34D399;
+    --violet: #EF4444;
+    --positive: #34D399;
+    --coral: #F87171;
+    --amber: #F5C451;
+    --text: #FFF8EC;
+    --muted: #B4C9BC;
+    --topbar-bg: rgba(12, 26, 20, 0.92);
+    --glow: rgba(245, 196, 81, 0.14);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --radius-card: 24px;
+    --radius-inner: 16px;
+    --radius-control: 24px;
+  }
+  [data-theme="christmas_light"] {
+    --bg: #FBF7F2;
+    --card: #FFFFFF;
+    --inner: #F3EBE1;
+    --pill: #F3EBE1;
+    --border: #E3D3C2;
+    --border-alt: #CDB8A1;
+    --lime: #C62828;
+    --accent: #C62828;
+    --accent-2: #1B5E20;
+    --on-accent: #FFFFFF;
+    --accent-soft: rgba(198, 40, 40, 0.10);
+    --accent-border: rgba(198, 40, 40, 0.32);
+    --bar1: #D97706;
+    --bar2: #C62828;
+    --bar3: #1B5E20;
+    --violet: #1B5E20;
+    --positive: #1B5E20;
+    --coral: #B91C1C;
+    --amber: #D97706;
+    --text: #1E1410;
+    --muted: #6B5B50;
+    --topbar-bg: rgba(251, 247, 242, 0.92);
+    --glow: rgba(198, 40, 40, 0.10);
+    --shadow-card: 0 10px 28px rgba(30, 20, 16, 0.08);
+    --radius-card: 22px;
+    --radius-inner: 16px;
+    --radius-control: 22px;
   }
   .aurvi-theme-bar {
     display: flex;
@@ -970,6 +1147,40 @@ const AURVI_THEME_CSS = `
     border-color: rgba(219, 39, 119, 0.45);
     color: #9D174D;
   }
+  [data-theme="liquid_glass"] body {
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(10, 132, 255, 0.24), transparent 40%),
+      radial-gradient(circle at 80% 25%, rgba(100, 210, 255, 0.18), transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(94, 92, 230, 0.20), transparent 46%);
+  }
+  [data-theme="liquid_glass"] .dark-card,
+  [data-theme="liquid_glass"] .aurvi-theme-bar {
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-radius: 28px;
+  }
+  [data-theme="minecraft"] .dark-card,
+  [data-theme="minecraft"] .aurvi-theme-bar,
+  [data-theme="minecraft"] .aurvi-theme-btn,
+  [data-theme="minecraft"] .btn-primary,
+  [data-theme="minecraft"] .btn-secondary {
+    border-radius: 0px !important;
+    border-width: 2px !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  }
+  [data-theme="christmas_amoled"] body,
+  [data-theme="christmas_dark"] body {
+    background-image:
+      radial-gradient(circle at 16% 12%, rgba(239, 68, 68, 0.14), transparent 36%),
+      radial-gradient(circle at 84% 18%, rgba(34, 197, 94, 0.14), transparent 38%),
+      radial-gradient(circle at 52% 92%, rgba(245, 196, 81, 0.10), transparent 44%);
+  }
+  [data-theme="christmas_light"] body {
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(198, 40, 40, 0.08), transparent 36%),
+      radial-gradient(circle at 82% 16%, rgba(27, 94, 32, 0.09), transparent 38%),
+      radial-gradient(circle at 50% 90%, rgba(217, 119, 6, 0.09), transparent 44%);
+  }
   @media (prefers-reduced-motion: reduce) {
     [data-theme] .hero-icon-circle,
     [data-theme] .dark-card,
@@ -981,17 +1192,23 @@ const AURVI_THEME_CSS = `
 
 const AURVI_THEME_PICKER_HTML = `
   <div class="aurvi-theme-bar" role="group" aria-label="Selector de tema AURVI">
-    <button type="button" class="aurvi-theme-btn" data-aurvi-theme="amoled"><span class="aurvi-theme-dot" style="background:#000000;border-color:#818CFF;"></span>AMOLED</button>
+    <button type="button" class="aurvi-theme-btn" data-aurvi-theme="amoled"><span class="aurvi-theme-dot" style="background:#000000;border-color:#6366F1;"></span>AMOLED</button>
     <button type="button" class="aurvi-theme-btn" data-aurvi-theme="dark"><span class="aurvi-theme-dot" style="background:#818CFF;"></span>Dark</button>
     <button type="button" class="aurvi-theme-btn" data-aurvi-theme="claro"><span class="aurvi-theme-dot" style="background:#FFFFFF;border-color:#3730A3;"></span>Claro</button>
     <button type="button" class="aurvi-theme-btn" data-aurvi-theme="aesthetic"><span class="aurvi-theme-dot" style="background:#C084FC;border-color:#9333B5;"></span>Aesthetic</button>
     <button type="button" class="aurvi-theme-btn" data-aurvi-theme="sunset"><span class="aurvi-theme-dot" style="background:#FB923C;"></span>Sunset</button>
+    <button type="button" class="aurvi-theme-btn" data-aurvi-theme="material3"><span class="aurvi-theme-dot" style="background:#D0BCFF;border-color:#49454F;"></span>Material 3</button>
+    <button type="button" class="aurvi-theme-btn" data-aurvi-theme="liquid_glass"><span class="aurvi-theme-dot" style="background:#0A84FF;border-color:#64D2FF;"></span>Liquid Glass</button>
+    <button type="button" class="aurvi-theme-btn" data-aurvi-theme="minecraft"><span class="aurvi-theme-dot" style="background:#17DD62;border-radius:0px;border-color:#494037;"></span>Minecraft</button>
+    <button type="button" class="aurvi-theme-btn" data-aurvi-theme="christmas_amoled"><span class="aurvi-theme-dot" style="background:#FF4D5A;border-color:#22C55E;"></span>Navidad OLED</button>
+    <button type="button" class="aurvi-theme-btn" data-aurvi-theme="christmas_dark"><span class="aurvi-theme-dot" style="background:#F5C451;border-color:#2B4F3E;"></span>Navidad Nocturna</button>
+    <button type="button" class="aurvi-theme-btn" data-aurvi-theme="christmas_light"><span class="aurvi-theme-dot" style="background:#C62828;border-color:#1B5E20;"></span>Navidad Clara</button>
   </div>
 `;
 
 const AURVI_THEME_INIT_SCRIPT = `<script>
   (function(){
-    var valid=['amoled','dark','claro','aesthetic','sunset'];
+    var valid=['amoled','dark','claro','aesthetic','sunset','material3','liquid_glass','minecraft','christmas_amoled','christmas_dark','christmas_light'];
     var saved='amoled';
     try{var s=localStorage.getItem('aurvi_web_theme');if(s&&valid.indexOf(s)!==-1)saved=s;}catch(_){}
     var nowMs=Date.now();
